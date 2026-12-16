@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barys 23 — автосервис, кузовной ремонт и покраска в Алматы</title>
+<meta name="description" content="Barys 23 — автосервис в Жетысуском районе Алматы: кузовной ремонт и покраска, компьютерная диагностика, ремонт двигателя, КПП, ходовой, электрики и стартеров. Улица Галилея, 2/6.">
+<link rel="canonical" href="https://pro100site.github.io/barys23/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barys 23 — автосервис в Алматы">
+<meta property="og:description" content="Barys 23 — автосервис в Жетысуском районе Алматы: кузовной ремонт и покраска, компьютерная диагностика, ремонт двигателя, КПП, ходовой, электрики и стартеров. Улица Галилея, 2/6.">
+<meta property="og:url" content="https://pro100site.github.io/barys23/">
+<meta property="og:image" content="https://pro100site.github.io/barys23/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0E1216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D92B2B'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='32' font-weight='900' text-anchor='middle' fill='%23ffffff'%3E23%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+<style>
+:root{--bg:#F3F4F6;--paper:#FFFFFF;--ink:#0E1216;--slate:#1E293B;--red:#D92B2B;--red2:#F03E3E;--mute:#5B6876;--line:rgba(14,18,22,.12);--max:1120px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 18px}
+h1,h2,h3,.disp{font-family:"Outfit","Rubik",sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(1.85rem,8.6vw,3.45rem)}
+h2{font-size:clamp(1.35rem,5.8vw,2.2rem)}
+.eyebrow{font-size:.64rem;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:0 0 10px;font-weight:500}
+.eyebrow b{color:var(--red)}
+/* верхняя рейка */
+.rail{background:var(--ink);color:#B9C2CC}
+.rail-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:7px 0;font-size:.58rem;text-transform:uppercase;letter-spacing:.12em}
+.rail-in b{color:#fff;font-weight:600}
+/* шапка */
+.hd{position:sticky;top:0;z-index:60;background:rgba(243,244,246,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;overflow:hidden}
+.mk{width:36px;height:36px;flex:0 0 auto;border-radius:9px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:"Outfit",sans-serif;font-size:.98rem;font-weight:700;letter-spacing:-.02em}
+.brand b{display:block;font-family:"Outfit",sans-serif;font-size:1.05rem;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.brand i{display:none;font-style:normal;font-size:.54rem;text-transform:uppercase;letter-spacing:.13em;color:var(--mute);margin-top:4px;white-space:nowrap}
+.hd-r{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.hd-tel{background:var(--ink);color:#fff;font-size:.72rem;padding:9px 11px;border-radius:8px;white-space:nowrap;font-weight:500}
+/* герой */
+.hero{padding:18px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(14,18,22,.04) 46px 47px);pointer-events:none;z-index:0}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:18px;position:relative;z-index:1}
+.hero-copy{min-width:0}
+.hero h1{margin:2px 0 10px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lede{margin:0 0 14px;font-size:.94rem;color:#37424E;max-width:48ch}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0}
+.chips li{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:.68rem;font-weight:500}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:13px 10px;border-radius:9px;font-weight:700;font-size:.88rem;border:1px solid transparent;transition:transform .18s ease,background .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--red);color:#fff}
+.btn-main:hover{background:#BF2020}
+.btn-line{border-color:var(--ink);color:var(--ink);background:var(--paper)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.hero-fig{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#DDE0E4;box-shadow:0 18px 40px rgba(14,18,22,.18)}
+.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 60%}
+.hero-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,18,22,.55))}
+.rate-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--paper);border-radius:10px;padding:8px 11px;display:flex;align-items:center;gap:7px;line-height:1}
+.rate-badge b{font-family:"Outfit",sans-serif;font-size:1.15rem;color:var(--ink)}
+.rate-badge span{font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+/* тёмная спецификация под героем */
+.spec{margin-top:26px;background:var(--ink);color:#E8ECF0}
+.spec-in{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14)}
+.spec-cell{background:var(--ink);padding:16px 12px}
+.spec-cell b{display:block;font-family:"Outfit",sans-serif;font-size:clamp(1.08rem,5vw,1.55rem);line-height:1;color:#fff}
+.spec-cell b i{font-style:normal;color:var(--red2)}
+.spec-cell span{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:#93A0AE;margin-top:6px}
+/* секции */
+.sec{padding-top:48px}
+.sec-head{margin-bottom:18px}
+.sec-head p.sub{margin:8px 0 0;font-size:.86rem;color:var(--mute);max-width:56ch}
+/* направления */
+.dirs{display:grid;grid-template-columns:1fr;gap:10px}
+.dir{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:block;position:relative;transition:border-color .2s ease,transform .2s ease}
+.dir:hover{border-color:var(--ink);transform:translateY(-2px)}
+.dir .n{display:block;font-family:"Outfit",sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;color:var(--red);margin-bottom:8px;position:static}
+.dir h3{font-size:1.02rem;margin:0 0 6px}
+.dir p{margin:0;font-size:.83rem;color:#4A5664;line-height:1.5}
+.dir .ar{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+/* тёмный блок кузова и покраски */
+.paintshop{margin-top:48px;background:var(--slate);color:#E8ECF0;padding:40px 0 42px}
+.paintshop .eyebrow{color:#A7B4C2}
+.paintshop h2{color:#fff}
+.paintshop .sub{font-size:.88rem;color:#B6C3D0;margin:8px 0 20px;max-width:56ch}
+.bento{display:grid;grid-template-columns:1fr;gap:12px}
+.bcard{margin:0;background:#141C26;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+.bcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bcard div{padding:14px 16px 16px}
+.bcard h3{font-size:1.05rem;color:#fff;margin:0 0 5px}
+.bcard p{margin:0;font-size:.83rem;color:#AEBBC9;line-height:1.5}
+.bcard .bar{display:block;width:28px;height:3px;background:var(--red2);border-radius:2px;margin:0 0 10px}
+/* галерея цеха */
+.workshop{margin-top:44px}
+.ws-fig{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#DDE0E4}
+.ws-fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ws-fig figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,18,22,.82);color:#fff;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;gap:10px;align-items:baseline}
+.fact b{font-family:"Outfit",sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red);flex:0 0 86px}
+.fact span{font-size:.84rem;color:#37424E}
+/* процесс */
+.process{margin-top:48px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0;counter-reset:s}
+.step{padding:16px 0 16px 50px;position:relative;border-left:2px solid rgba(14,18,22,.14);margin-left:17px}
+.step:last-child{padding-bottom:0}
+.step .n{position:absolute;left:-18px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:700;font-size:.86rem}
+.step h3{font-size:1rem;margin:0 0 5px}
+.step p{margin:0;font-size:.84rem;color:#4A5664;line-height:1.5}
+/* рубрики */
+.rubrics{margin-top:48px}
+.rub-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.rub-list li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.78rem;color:#25303C}
+.note{font-size:.76rem;color:var(--mute);margin:14px 0 0}
+/* контакты */
+.contact{margin-top:48px}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.cbox .label{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:4px}
+.cbox .val{display:block;font-size:1.05rem;font-weight:700;word-break:break-word;font-family:"Outfit",sans-serif}
+.cbox .val.small{font-family:"Rubik",sans-serif;font-size:.84rem;font-weight:500;line-height:1.5}
+.hours-tbl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.84rem;margin-top:4px}
+.hours-tbl span:nth-child(odd){color:var(--mute)}
+.map{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#DDE0E4}
+#map{height:300px;width:100%}
+.contact-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+/* подвал */
+.ft{margin-top:44px;background:var(--ink);color:#9AA6B3;padding:26px 0 92px}
+.ft-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.ft b{color:#fff;font-family:"Outfit",sans-serif;font-size:.92rem;display:block}
+.ft p{margin:5px 0 0;font-size:.72rem;line-height:1.5;max-width:42ch}
+.ft a.fnt{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* липкая панель */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(243,244,246,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{min-height:46px;font-size:.84rem}
+/* reveal */
+.rv{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.sticky{transition:none}}
+@media (min-width:560px){
+  .brand i{display:block}
+  .dirs{grid-template-columns:1fr 1fr}
+  .spec-in{grid-template-columns:repeat(4,1fr)}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:720px){
+  .hero{padding-top:28px}
+  .hero-grid{grid-template-columns:1.04fr .96fr;align-items:center;gap:30px}
+  .hero-fig img{aspect-ratio:3/4}
+  .bento{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{border-left:0;border-top:2px solid rgba(14,18,22,.14);margin-left:0;padding:46px 10px 0 0}
+  .step .n{left:0;top:-17px}
+  .contact-grid{grid-template-columns:repeat(3,1fr)}
+  .ft{padding-bottom:26px}
+  .sticky{display:none}
+}
+@media (min-width:960px){
+  .dirs{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:420px){
+  .cta{grid-template-columns:1fr}
+  .contact-cta{grid-template-columns:1fr}
+  .hd-tel{font-size:.66rem;padding:8px 9px}
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Barys 23", "description": "Barys 23 — автосервис в Жетысуском районе Алматы: кузовной ремонт и покраска, компьютерная диагностика, ремонт двигателя, КПП, ходовой, электрики и стартеров. Улица Галилея, 2/6.", "address": {"@type": "PostalAddress", "streetAddress": "улица Галилея, 2/6", "addressLocality": "Алматы", "addressRegion": "Жетысуский район", "postalCode": "050014", "addressCountry": "KZ"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.266711, "longitude": 76.908674}, "openingHours": "Mo-Sa 09:00-19:00", "telephone": "+7 707 555 95 34", "url": "https://pro100site.github.io/barys23/", "image": "https://pro100site.github.io/barys23/img/hero.jpg", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "120"}}</script>
+</head>
+<body>
+<div class="rail"><div class="wrap rail-in"><span><b>Barys 23</b> · Алматы</span><span>Жетысуский район · Галилея 2/6</span><span>Кузов · покраска · СТО</span></div></div>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="Barys 23 — на главную">
+      <span class="mk">23</span>
+      <span><b>BARYS 23</b><i>автосервис · кузов · покраска</i></span>
+    </a>
+    <div class="hd-r">
+      <a class="hd-tel" href="tel:+77075559534">+7 707 555 95 34</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><b>Автосервис</b> · улица Галилея, 2/6</p>
+        <h1>Кузов, покраска<br>и ремонт — <em>в одном цеху</em></h1>
+        <p class="lede">Barys 23 — автосервис в Жетысуском районе Алматы. Кузовной ремонт и покраска, диагностика, двигатель, КПП, ходовая, электрика и выхлоп — без поездок по разным мастерским.</p>
+        <ul class="chips">
+          <li>кузовной ремонт</li>
+          <li>покраска</li>
+          <li>диагностика</li>
+          <li>АКПП и МКПП</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-main" href="https://wa.me/77075559534?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20Barys%2023%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%BB%D0%B8%D0%BB%D0%B5%D1%8F%2C%202/6." target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn btn-line" href="tel:+77075559534">Позвонить</a>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <img src="img/hero.jpg" width="864" height="1152" alt="Автомобиль в цеху кузовного ремонта Barys 23" fetchpriority="high">
+        <div class="rate-badge"><b>4,9</b><span>2ГИС<br>120 оценок</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="spec" aria-label="Коротко о сервисе">
+    <div class="wrap spec-in">
+      <div class="spec-cell"><b>4,9<i>★</i></b><span>рейтинг 2ГИС</span></div>
+      <div class="spec-cell"><b>39</b><span>отзывов клиентов</span></div>
+      <div class="spec-cell"><b>09:00–19:00</b><span>пн–сб, вс выходной</span></div>
+      <div class="spec-cell"><b>1</b><span>парковка у цеха</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="directions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Направления</p>
+        <h2>Шесть направлений цеха</h2>
+        <p class="sub">Слесарка, кузов и электрика в одном месте: машину не нужно перегонять между мастерскими.</p>
+      </div>
+      <div class="dirs">
+      <a class="dir rv" href="#contacts"><span class="n">01</span><h3>Кузовной ремонт</h3><p>Восстанавливаем геометрию и панели кузова после удара, ржавчины и притёртостей.</p><span class="ar">Записаться →</span></a>
+      <a class="dir rv" href="#contacts"><span class="n">02</span><h3>Покраска</h3><p>Подбор цвета и покраска деталей, локально или целиком.</p><span class="ar">Записаться →</span></a>
+      <a class="dir rv" href="#contacts"><span class="n">03</span><h3>Двигатель и диагностика</h3><p>Компьютерная диагностика, ремонт бензиновых и дизельных двигателей, замена масла.</p><span class="ar">Записаться →</span></a>
+      <a class="dir rv" href="#contacts"><span class="n">04</span><h3>Коробка передач</h3><p>Ремонт АКПП и МКПП — от диагностики до переборки.</p><span class="ar">Записаться →</span></a>
+      <a class="dir rv" href="#contacts"><span class="n">05</span><h3>Ходовая и рулевое</h3><p>Ремонт ходовой части, рулевых реек, развал-схождение.</p><span class="ar">Записаться →</span></a>
+      <a class="dir rv" href="#contacts"><span class="n">06</span><h3>Электрика и выхлоп</h3><p>Ремонт электронных систем, стартеров и генераторов, инжекторов, выхлопных систем.</p><span class="ar">Записаться →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="paintshop" id="body">
+    <div class="wrap">
+      <p class="eyebrow">Профиль сервиса</p>
+      <h2>Кузовной ремонт<br>и покраска</h2>
+      <p class="sub">В карточке 2ГИС эти два направления выделены отдельно — ими и занимаемся больше всего: панели, геометрия, подбор цвета.</p>
+      <div class="bento">
+        <figure class="bcard rv">
+          <img src="img/body.jpg" width="1152" height="864" alt="Кузовная панель автомобиля в грунте в цеху Barys 23" loading="lazy">
+          <div><i class="bar"></i><h3>Кузовной ремонт</h3><p>Восстанавливаем панели и геометрию кузова после удара, ржавчины и притёртостей — от локального ремонта до серьёзных повреждений.</p></div>
+        </figure>
+        <figure class="bcard rv">
+          <img src="img/paint.jpg" width="1152" height="864" alt="Покраска детали автомобиля в камере" loading="lazy">
+          <div><i class="bar"></i><h3>Покраска</h3><p>Подбор цвета под кузов и покраска деталей: локально или полностью, с подготовкой поверхности.</p></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop">
+    <div class="wrap">
+      <figure class="ws-fig rv">
+        <img src="img/shop.jpg" width="1280" height="720" alt="Цех автосервиса Barys 23: подъёмники и инструмент" loading="lazy">
+        <figcaption>Цех на Галилея, 2/6</figcaption>
+      </figure>
+      <div class="facts">
+        <div class="fact"><b>Оплата</b><span>наличный расчёт, перевод с карты</span></div>
+        <div class="fact"><b>Парковка</b><span>1 место у цеха</span></div>
+        <div class="fact"><b>Рядом</b><span>рынок Саудакент — 600 м, 7 минут</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec process" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Как работаем</p>
+        <h2>От звонка до выдачи</h2>
+      </div>
+      <ol class="steps">
+      <li class="step rv"><span class="n">1</span><h3>Звоните или пишете</h3><p>Опишите проблему — подскажем, можно ли приехать сразу и что взять с собой.</p></li>
+      <li class="step rv"><span class="n">2</span><h3>Осмотр и смета</h3><p>Смотрим автомобиль, называем объём работ и стоимость до начала ремонта.</p></li>
+      <li class="step rv"><span class="n">3</span><h3>Ремонт в цеху</h3><p>Кузов, покраска, слесарка и электрика — в одном месте, без езды по городу.</p></li>
+      <li class="step rv"><span class="n">4</span><h3>Проверка и выдача</h3><p>Проверяем результат перед выдачей и объясняем, что и как было сделано.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec rubrics" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Полный перечень</p>
+        <h2>23 направления из карточки 2ГИС</h2>
+        <p class="sub">Всё, что указано в карточке сервиса. Если нужной работы в списке нет — позвоните, уточним на месте.</p>
+      </div>
+      <ul class="rub-list rv">
+        <li>Легковой автосервис</li>
+        <li>Кузовной ремонт</li>
+        <li>Покраска</li>
+        <li>Компьютерная диагностика</li>
+        <li>Ремонт бензиновых двигателей</li>
+        <li>Ремонт дизельных двигателей</li>
+        <li>Замена масла</li>
+        <li>Обслуживание климатических систем</li>
+        <li>Ремонт инжекторов</li>
+        <li>Ремонт АКПП</li>
+        <li>Ремонт МКПП</li>
+        <li>Ремонт ходовой части</li>
+        <li>Ремонт рулевых реек</li>
+        <li>Ремонт стартеров и генераторов</li>
+        <li>Ремонт электронных систем</li>
+        <li>Ремонт выхлопных систем</li>
+        <li>Развал-схождение</li>
+        <li>Автомойки</li>
+        <li>Детейлинг</li>
+        <li>Автохимия</li>
+        <li>Автосигнализации</li>
+        <li>Запчасти для легковых автомобилей</li>
+        <li>Автоаксессуары</li>
+      </ul>
+      <p class="note">Цены не публикуем: стоимость зависит от автомобиля и объёма работ. Называем до начала ремонта, после осмотра.</p>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contacts">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Контакты</p>
+        <h2>Приезжайте на Галилея, 2/6</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="cbox"><span class="label">Телефон</span><a class="val" href="tel:+77075559534">+7 707 555 95 34</a></div>
+        <div class="cbox"><span class="label">Второй номер</span><a class="val" href="tel:+77760836186">+7 776 083 61 86</a></div>
+        <div class="cbox"><span class="label">WhatsApp</span><a class="val" href="https://wa.me/77075559534?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20Barys%2023%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%BB%D0%B8%D0%BB%D0%B5%D1%8F%2C%202/6." target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+        <div class="cbox"><span class="label">Адрес</span><span class="val small">улица Галилея, 2/6<br>Жетысуский район, Алматы, 050014</span></div>
+        <div class="cbox"><span class="label">Режим работы</span><div class="hours-tbl"><span>Пн–Сб</span><b>09:00–19:00</b><span>Вс</span><b>выходной</b></div></div>
+        <div class="cbox"><span class="label">Оплата</span><span class="val small">наличный расчёт<br>перевод с карты</span></div>
+      </div>
+      <div class="map"><div id="map" aria-label="Карта: улица Галилея, 2/6, Алматы"></div></div>
+      <div class="contact-cta">
+        <a class="btn btn-main" href="https://wa.me/77075559534?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20Barys%2023%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%BB%D0%B8%D0%BB%D0%B5%D1%8F%2C%202/6." target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-line" href="https://2gis.kz/almaty/firm/70000001089538991" target="_blank" rel="noopener">Мы в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div>
+      <b>BARYS 23</b>
+      <p>Автосервис в Алматы: кузовной ремонт, покраска, диагностика и ремонт. Улица Галилея, 2/6 · Жетысуский район, 050014.</p>
+    </div>
+    <div>
+      <p>Сайт сделан бесплатно студией <a class="fnt" href="https://fntai.org" target="_blank" rel="noopener">FNT AI</a> — внедряем ИИ в бизнес.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-main" href="https://wa.me/77075559534?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20Barys%2023%2C%20%D1%83%D0%BB.%20%D0%93%D0%B0%D0%BB%D0%B8%D0%BB%D0%B5%D1%8F%2C%202/6." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-line" href="tel:+77075559534">+7 707 555 95 34</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+<script>
+(function(){
+  var m = null;
+  if (window.L) {
+    m = L.map('map', {scrollWheelZoom:false}).setView([43.266711, 76.908674], 16);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    }).addTo(m);
+    L.marker([43.266711, 76.908674]).addTo(m).bindPopup('Barys 23 — Галилея, 2/6');
+  }
+  var sticky = document.getElementById('sticky');
+  function onScroll() {
+    if (window.scrollY > window.innerHeight * 0.7) sticky.classList.add('show');
+    else sticky.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+  setTimeout(function(){ rv.forEach(function(el){ el.classList.add('in'); }); }, 1400);
+})();
+</script>
+</body>
+</html>
